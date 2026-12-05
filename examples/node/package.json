@@ -1,0 +1,10 @@
+{
+  "name": "kaxiaopu-open-api-node-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "卡小铺开放接口签名示例（零依赖）",
+  "scripts": {
+    "sign": "node sign.js",
+    "create": "node create-order.js"
+  }
+}

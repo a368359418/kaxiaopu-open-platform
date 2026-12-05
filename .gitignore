@@ -1,0 +1,13 @@
+# Python 编译缓存
+__pycache__/
+*.py[cod]
+
+# Java 编译产物
+*.class
+
+# Node 依赖
+node_modules/
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db

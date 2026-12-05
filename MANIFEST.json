@@ -1,0 +1,196 @@
+{
+  "name": "卡小铺开放平台公开接入资料",
+  "repo": "kaxiaopu-open-platform",
+  "version": "1.0.0",
+  "date": "2026-12-05",
+  "baseUrl": "https://pay.ilinlink.com/api.php",
+  "style": "真实 api.php?s= 单入口接口",
+  "entry": "https://pay.ilinlink.com/api.php?s=<module>/<method>",
+  "endpoints": [
+    "pay/submit",
+    "pay/create",
+    "pay/query",
+    "pay/refund",
+    "pay/refundquery",
+    "pay/close",
+    "merchant/info",
+    "merchant/orders",
+    "user/api_info.php?act=api (Bearer)",
+    "notify_url (异步回传)"
+  ],
+  "files": {
+    "LICENSE": {
+      "sha256": "6109aef4c795d8eb3b63ed5eefb05aad2ec232bcf3bf5ebac8d5f5e8715ecda9",
+      "bytes": 700
+    },
+    "LICENSE-CODE": {
+      "sha256": "9567023a3a616af22f512180bb00c34e60da06b54aeb33a3a79b25a00c074388",
+      "bytes": 1137
+    },
+    "PUBLISHING.md": {
+      "sha256": "6e9c90420f37e04b2e9d2cb0da28df0cf23963bc9de935b5ac3cba7f55e3b8bb",
+      "bytes": 1483
+    },
+    "README.md": {
+      "sha256": "6cf05d864df07c56a6266a1deb88c6c05fc2f20112b2124be8c659e51e9e9a6f",
+      "bytes": 10376
+    },
+    "demo/h5-cashier/README.md": {
+      "sha256": "01dde07c522c298a138849ce497ef24cd921dcd5ae0c1513ab65201c946836ea",
+      "bytes": 552
+    },
+    "demo/h5-cashier/server.js": {
+      "sha256": "f05a04cdf04b4a1e6cccd05686b4e6bbd72a5f07566a77ab09b78dfdce35ff66",
+      "bytes": 3419
+    },
+    "demo/h5-cashier/smoke.js": {
+      "sha256": "7a9d5245b11e91dede5737672b8f821b70044e26a4b3dcedb7a3338fe0bba334",
+      "bytes": 1649
+    },
+    "docs/01-quickstart.md": {
+      "sha256": "384216b86d39eee14d9834b1229439387aec501dac90f3ad7b15e50091456d4e",
+      "bytes": 3077
+    },
+    "docs/02-integration-guide.md": {
+      "sha256": "e55f2683441c9a184fe194191cfb59f7f123ab667827e981ad96d20ec81c94c2",
+      "bytes": 2939
+    },
+    "docs/03-api-reference.md": {
+      "sha256": "18cb8b1e8561c468d90b43d8ec8aa74f1c4e35428d7a2d66a979be9adff78028",
+      "bytes": 3157
+    },
+    "docs/04-errors-and-troubleshooting.md": {
+      "sha256": "c83570853752062cea1ec4cc05194bcdb882103a500b267afb37a1b64f4cdc74",
+      "bytes": 2485
+    },
+    "docs/05-webhook-verification.md": {
+      "sha256": "d08f1a731306f0d49a166e18a7068efde74d1fd65f8ce6e6adc7900a348718ba",
+      "bytes": 1982
+    },
+    "docs/06-cashier-integration.md": {
+      "sha256": "bbb69893bcdf343a00df9ac7bd8ef11cbc7c0dd3a3b05c7b4b0f3844cfb68bad",
+      "bytes": 1946
+    },
+    "docs/07-fees-and-limits.md": {
+      "sha256": "acb4c52e55b4308ace9db2e4d1aae6377b39821d4903f442793d16e40b213c24",
+      "bytes": 1660
+    },
+    "docs/08-refund-and-reconciliation.md": {
+      "sha256": "2c3bda6b398760c22a2f45cbf6d9af37c0c7fc5a299853a1f72d7117cd0906d3",
+      "bytes": 7391
+    },
+    "docs/09-security-redlines.md": {
+      "sha256": "52698ef9ece31ab494bc0dfeec199b6c77404439b52e888edf4e56b7dfa48f7d",
+      "bytes": 1618
+    },
+    "docs/10-changelog.md": {
+      "sha256": "5770f946d91f6baf3eb3ef4da18fa231571b815b4393b9d301dd0a2337ad9332",
+      "bytes": 760
+    },
+    "docs/11-go-live-checklist.md": {
+      "sha256": "e7b4d05a932d7aa279f66673d2d6b197426ec1870e92c3340c9f8b6da4a97983",
+      "bytes": 1577
+    },
+    "docs/12-credential-key-management.md": {
+      "sha256": "92728fe5477fe407b56210b62a83f213bd7104cf249896d18cc4fe3a0c399d9b",
+      "bytes": 1448
+    },
+    "docs/13-epay-compat-integration.md": {
+      "sha256": "3bac068bafd5674729e552fbc8df261b3e41392b585b289f5206211facbc4570",
+      "bytes": 3035
+    },
+    "docs/14-settlement-and-accounts.md": {
+      "sha256": "24800d2f2382de522d404b688783fc72a617d912e33109fbc30d5b41427e57e2",
+      "bytes": 1437
+    },
+    "docs/15-wechat-jsapi-setup.md": {
+      "sha256": "074b9f29dcde9bd019d35a67750aa0cc4bbaf217593c6c216812ca863eaa7cdf",
+      "bytes": 1790
+    },
+    "examples/README.md": {
+      "sha256": "a5df77d47b063f02412dd6e48fbf8b8606fdd649231bb1c76fd4043038bddaa8",
+      "bytes": 1520
+    },
+    "examples/java/SignDemo.java": {
+      "sha256": "f6fda2a04d357267857b40d4c7a8c1c136fa274b67118a6ba315f8b255c87fe0",
+      "bytes": 2489
+    },
+    "examples/node/create-order.js": {
+      "sha256": "728158baea7ba0053a8f919cc2498c36a9e92f44c4992d29346e89bb80c60cde",
+      "bytes": 1164
+    },
+    "examples/node/package.json": {
+      "sha256": "fe5330571ccc8bfe87a35130a4105c54abdac9a67c695e968a6ddd0b5df3b719",
+      "bytes": 242
+    },
+    "examples/node/sign.js": {
+      "sha256": "cd2e5017dcf1d96852891edafcc26afeb96b8f685c26e38f3db1901f920391f1",
+      "bytes": 1236
+    },
+    "examples/php/create_order.php": {
+      "sha256": "516c624ae373ba41d11b6a6f844a5aa09e3fbdda9421e71f6dfbfe9465c714c0",
+      "bytes": 745
+    },
+    "examples/php/sign.php": {
+      "sha256": "1e9835da4dbf269484bd1a0fcbf024935e0718c0f90784a81396eccc2298957c",
+      "bytes": 1278
+    },
+    "examples/python/create_order.py": {
+      "sha256": "57e7f56836cb58e81d40bc43506170a9f12c4da1515068c77b6c289761a10be5",
+      "bytes": 653
+    },
+    "examples/python/sign.py": {
+      "sha256": "a53f950d862153e781ea638f18a9bd01d51efcb0ee84f9221cff4f30cdf240aa",
+      "bytes": 639
+    },
+    "examples/webhook-node/README.md": {
+      "sha256": "f5cbafbae0d62f346b9db556b5ac1e4d80ca727e7fc26afb29e3783e9af69d6c",
+      "bytes": 617
+    },
+    "examples/webhook-node/verify.js": {
+      "sha256": "1ab663906065ce7274d88819f42f9b37b0345fd5602854ac7255aecf43ccdd4c",
+      "bytes": 1048
+    },
+    "releases/release-notes.json": {
+      "sha256": "991d379ecd32a8e398de5f90e4f8ef828b073e1db989a979b2f8bc945b8b3de0",
+      "bytes": 1315
+    },
+    "skill/SKILL.md": {
+      "sha256": "546b55310ab5c5e12942924423568146587be1f09df901298a21d6378d38d203",
+      "bytes": 2255
+    },
+    "skill/examples/curl.md": {
+      "sha256": "a23d3f276a51242654a55ed19a8a792f5ed6b3859c45da6a72d6b810a424585a",
+      "bytes": 709
+    },
+    "skill/examples/node.md": {
+      "sha256": "a62d6d73f4b2eccfd687f4be881f322cfd46ece72a76ee001bd52d33fce16746",
+      "bytes": 802
+    },
+    "skill/examples/python.md": {
+      "sha256": "e45ff83ce9845c51fdc6ae032cd929630489fa03de708b58598e8df74d36e61a",
+      "bytes": 804
+    },
+    "skill/references/aftersale.md": {
+      "sha256": "cb43cea9c7ec25b20ee5cf105e2c8ffd205f63cc2ce88895acd344d600f50833",
+      "bytes": 672
+    },
+    "skill/references/callback.md": {
+      "sha256": "8c5bcee56465d5183ecfaf1dde6b0828666b525f4fef0731d950489c33977157",
+      "bytes": 766
+    },
+    "skill/references/order.md": {
+      "sha256": "7201e2b6f9450f3a5ffacde146387b36c55588bf6bcb783fbf4cc3aded3bc5bf",
+      "bytes": 934
+    },
+    "skill/references/reconcile.md": {
+      "sha256": "7e9472073019202e7b06d5d4c450b3d77820b3205f683212d8712b513be0557f",
+      "bytes": 737
+    },
+    "skill/references/signature.md": {
+      "sha256": "cf65987119ad04a1c36f44977c0eacbaa52ee933f1c0a592485e379b3b4f6378",
+      "bytes": 721
+    }
+  },
+  "contentHash": "d7d35cf01b0c12e187481d6aa124f90098b9c093952f1c18a08e0b36ab55c49d"
+}

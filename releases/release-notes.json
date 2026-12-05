@@ -1,0 +1,43 @@
+{
+  "package": "卡小铺开放平台公开接入资料",
+  "version": "1.0.0",
+  "notes": [
+    {
+      "date": "2026-12-05",
+      "title": "文档全面改为系统真实接口口径：api.php?s= 单入口、MD5/RSA 签名、notify_url 回调",
+      "integrationRequired": false,
+      "affectedDocs": [
+        "01-quickstart.md",
+        "02-integration-guide.md",
+        "03-api-reference.md",
+        "04-errors-and-troubleshooting.md",
+        "05-webhook-verification.md",
+        "06-cashier-integration.md",
+        "07-fees-and-limits.md",
+        "08-refund-and-reconciliation.md",
+        "09-security-redlines.md",
+        "10-changelog.md",
+        "11-go-live-checklist.md",
+        "12-credential-key-management.md",
+        "13-epay-compat-integration.md",
+        "14-settlement-and-accounts.md",
+        "15-wechat-jsapi-setup.md"
+      ],
+      "affectedSkills": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "title": "交易查询 API 支持来源 IP 白名单与游标分页；ApiGuard 增加有效期/scopes/IP/QPM 校验",
+      "integrationRequired": false,
+      "affectedDocs": [
+        "08-refund-and-reconciliation.md",
+        "12-credential-key-management.md"
+      ],
+      "affectedSkills": [
+        "references/reconcile.md"
+      ]
+    }
+  ]
+}
