@@ -30,7 +30,7 @@
 已兼容 **Sub2API**（主动查单走 `POST api.php`）与 **New API**（建单走 `POST submit.php` 表单）的用户，把同样的网关地址 / 商家 ID / 商户密钥填进它们内置的易支付配置即可，不用改代码；两者的通知与回跳都按同一条收款链走通。
 
 > **不想写代码、想直接开店卖货**：卡小铺卖家开店说明也在公开仓，同样不用注册就能看 ——
-> [GitHub](https://github.com/a368359418/kaxiaopu-market) ｜ [Gitee 镜像](https://gitee.com/lu-wulei/kaxiaopu-market) —— 开店四步、支付/实物/虚拟三大业务、货源广场、自动发卡、免登录查单，都在里面。
+> [GitHub](https://github.com/a368359418/kaxiaopu-market) ｜ [Gitee 镜像](https://gitee.com/kaxiaopu/kaxiaopu-market) —— 开店四步、支付/实物/虚拟三大业务、货源广场、自动发卡、免登录查单，都在里面。
 
 ## 先说清楚：这套接口长什么样
 
