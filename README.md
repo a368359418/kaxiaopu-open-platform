@@ -1,5 +1,3 @@
-<img width="1320" height="477" alt="image" src="https://github.com/user-attachments/assets/00010192-dc8f-4110-b761-f6f0ee52136d" />
-
 # 卡小铺开放平台 · 个人 / 企业支付宝与微信收款接口接入资料
 
 > 一句话：**你负责卖货和发货，我们负责收钱、把状态讲清楚、按设置把钱结给你。**
@@ -42,41 +40,45 @@ https://pay.ilinlink.com/api.php?s=pay/create
 通过 `s` 参数指定方法（`pay/create`、`pay/query`、`pay/refund` …）。
 **不是** RESTful 的 `/api/open/v1/payments` 之类路径——别按那套猜参数。
 
-<img width="1398" height="531" alt="image" src="https://github.com/user-attachments/assets/3eee3ebb-77ff-4e51-aff1-b0c367ee352a" />
-
 ## 平台做什么、你做什么
 
-| 平台做 | 你做 |
-| --- | --- |
-| 下单、收钱、支付状态与终态通知 | 商品、库存、定价、页面 |
-| 查单、关单、退款、退款查询、对账 | 发货：发卡密、开通服务、寄快递、开票、售后 |
-| 每单费用明细与结算 | 自己的订单库、对账、客服 |
-| 签名、IP 白名单、频控等安全能力 | 保管和轮换自己的密钥 |
+<table width="100%">
+<thead><tr><th>平台做</th><th>你做</th></tr></thead>
+<tbody>
+<tr><td>下单、收钱、支付状态与终态通知</td><td>商品、库存、定价、页面</td></tr>
+<tr><td>查单、关单、退款、退款查询、对账</td><td>发货：发卡密、开通服务、寄快递、开票、售后</td></tr>
+<tr><td>每单费用明细与结算</td><td>自己的订单库、对账、客服</td></tr>
+<tr><td>签名、IP 白名单、频控等安全能力</td><td>保管和轮换自己的密钥</td></tr>
+</tbody></table>
 
 **发货是你自己的事**：收银页上不放货，`return_url` 也不代表付款成功——到底成没成，只认**查单**或**验过签的事件通知**。
 
 ## 接口一览
 
-| 方法 | 接口（`s` 参数） | 作用 |
-| --- | --- | --- |
-| GET/POST | `pay/submit` | 创建订单并跳转支付（输出页面） |
-| POST | `pay/create` | 创建订单，返回结构化支付参数（推荐） |
-| POST | `pay/query` | 按平台单号或商户单号查单 |
-| POST | `pay/refund` | 发起退款（需后台开启自助退款） |
-| POST | `pay/refundquery` | 查询退款结果 |
-| POST | `pay/close` | 关闭未支付订单 |
-| POST | `merchant/info` | 商户状态、结算方式与交易统计 |
-| POST | `merchant/orders` | 订单列表分页拉取，用于财务对账 |
-| GET | `user/api_info.php?act=api` | Bearer Key 只读交易查询（另一个入口） |
-| — | 下单传 `notify_url` | 支付成功后平台回传 `TRADE_SUCCESS` |
+<table width="100%">
+<thead><tr><th>方法</th><th>接口（<code>s</code> 参数）</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>GET/POST</td><td><code>pay/submit</code></td><td>创建订单并跳转支付（输出页面）</td></tr>
+<tr><td>POST</td><td><code>pay/create</code></td><td>创建订单，返回结构化支付参数（推荐）</td></tr>
+<tr><td>POST</td><td><code>pay/query</code></td><td>按平台单号或商户单号查单</td></tr>
+<tr><td>POST</td><td><code>pay/refund</code></td><td>发起退款（需后台开启自助退款）</td></tr>
+<tr><td>POST</td><td><code>pay/refundquery</code></td><td>查询退款结果</td></tr>
+<tr><td>POST</td><td><code>pay/close</code></td><td>关闭未支付订单</td></tr>
+<tr><td>POST</td><td><code>merchant/info</code></td><td>商户状态、结算方式与交易统计</td></tr>
+<tr><td>POST</td><td><code>merchant/orders</code></td><td>订单列表分页拉取，用于财务对账</td></tr>
+<tr><td>GET</td><td><code>user/api_info.php?act=api</code></td><td>Bearer Key 只读交易查询（另一个入口）</td></tr>
+<tr><td>—</td><td>下单传 <code>notify_url</code></td><td>支付成功后平台回传 <code>TRADE_SUCCESS</code></td></tr>
+</tbody></table>
 
 ## 签名体系
 
-| 签名 | 用途 |
-| --- | --- |
-| `MD5`（默认） | `md5(拼接串 + 商户key)`，拼接串按 key 升序、去空值、去尾 `&` |
-| `RSA` | `sign_type=RSA`，商户私钥 SHA256withRSA + base64 |
-| 平台响应 | 自动追加 `timestamp` / `sign_type=RSA` / `sign`，商户用平台公钥验签 |
+<table width="100%">
+<thead><tr><th>签名</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><code>MD5</code>（默认）</td><td><code>md5(拼接串 + 商户key)</code>，拼接串按 key 升序、去空值、去尾 <code>&amp;</code></td></tr>
+<tr><td><code>RSA</code></td><td><code>sign_type=RSA</code>，商户私钥 SHA256withRSA + base64</td></tr>
+<tr><td>平台响应</td><td>自动追加 <code>timestamp</code> / <code>sign_type=RSA</code> / <code>sign</code>，商户用平台公钥验签</td></tr>
+</tbody></table>
 
 三条铁律：
 
@@ -110,23 +112,25 @@ node demo/h5-cashier/smoke.js
 
 ## 文档目录
 
-| # | 文档 | 内容 |
-| --- | --- | --- |
-| 01 | [快速开始](docs/01-quickstart.md) | 5 分钟跑通首单 |
-| 02 | [接入准备与签名](docs/02-integration-guide.md) | pid/key、MD5/RSA、时间戳与响应验签 |
-| 03 | [API 参考](docs/03-api-reference.md) | 接口总览、公共参数、前置条件 |
-| 04 | [错误码与排障](docs/04-errors-and-troubleshooting.md) | 通用错误码与常见报错速查 |
-| 05 | [webhook 验签](docs/05-webhook-verification.md) | 回调字段、验签、幂等与响应 |
-| 06 | [收银页对接与终端矩阵](docs/06-cashier-integration.md) | method/device、PC/H5/微信内/App |
-| 07 | [费率与限额](docs/07-fees-and-limits.md) | 费率区间、限额分档、到账 |
-| 08 | [退款与对账](docs/08-refund-and-reconciliation.md) | 退款/查退款/关单/对账/Bearer 查单 |
-| 09 | [安全红线](docs/09-security-redlines.md) | 密钥边界、幂等、重试语义 |
-| 10 | [更新日志](docs/10-changelog.md) | 变更公告入口 |
-| 11 | [上线检查清单](docs/11-go-live-checklist.md) | Go-Live Checklist |
-| 12 | [凭证与密钥管理](docs/12-credential-key-management.md) | 三类凭证、轮换与风控 |
-| 13 | [易支付兼容接入](docs/13-epay-compat-integration.md) | 三值配置、已核对系统 |
-| 14 | [结算与到账账号](docs/14-settlement-and-accounts.md) | merchant/info、到账时效 |
-| 15 | [微信支付开通与拉起](docs/15-wechat-jsapi-setup.md) | JSAPI、平台桥接与自管 |
+<table width="100%">
+<thead><tr><th>#</th><th>文档</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>01</td><td><a href="docs/01-quickstart.md">快速开始</a></td><td>5 分钟跑通首单</td></tr>
+<tr><td>02</td><td><a href="docs/02-integration-guide.md">接入准备与签名</a></td><td>pid/key、MD5/RSA、时间戳与响应验签</td></tr>
+<tr><td>03</td><td><a href="docs/03-api-reference.md">API 参考</a></td><td>接口总览、公共参数、前置条件</td></tr>
+<tr><td>04</td><td><a href="docs/04-errors-and-troubleshooting.md">错误码与排障</a></td><td>通用错误码与常见报错速查</td></tr>
+<tr><td>05</td><td><a href="docs/05-webhook-verification.md">webhook 验签</a></td><td>回调字段、验签、幂等与响应</td></tr>
+<tr><td>06</td><td><a href="docs/06-cashier-integration.md">收银页对接与终端矩阵</a></td><td>method/device、PC/H5/微信内/App</td></tr>
+<tr><td>07</td><td><a href="docs/07-fees-and-limits.md">费率与限额</a></td><td>费率区间、限额分档、到账</td></tr>
+<tr><td>08</td><td><a href="docs/08-refund-and-reconciliation.md">退款与对账</a></td><td>退款/查退款/关单/对账/Bearer 查单</td></tr>
+<tr><td>09</td><td><a href="docs/09-security-redlines.md">安全红线</a></td><td>密钥边界、幂等、重试语义</td></tr>
+<tr><td>10</td><td><a href="docs/10-changelog.md">更新日志</a></td><td>变更公告入口</td></tr>
+<tr><td>11</td><td><a href="docs/11-go-live-checklist.md">上线检查清单</a></td><td>Go-Live Checklist</td></tr>
+<tr><td>12</td><td><a href="docs/12-credential-key-management.md">凭证与密钥管理</a></td><td>三类凭证、轮换与风控</td></tr>
+<tr><td>13</td><td><a href="docs/13-epay-compat-integration.md">易支付兼容接入</a></td><td>三值配置、已核对系统</td></tr>
+<tr><td>14</td><td><a href="docs/14-settlement-and-accounts.md">结算与到账账号</a></td><td>merchant/info、到账时效</td></tr>
+<tr><td>15</td><td><a href="docs/15-wechat-jsapi-setup.md">微信支付开通与拉起</a></td><td>JSAPI、平台桥接与自管</td></tr>
+</tbody></table>
 
 ## 常见问题
 
@@ -167,7 +171,3 @@ LICENSE-CODE       示例代码许可
 ## 免责
 
 接入和上线以平台在线合同、商户后台显示的实际配置、以及接口的真实行为为准。本文档所述费率、限额、到账时效与通道放行状态会调整，不写死具体数字；平台保留解释与调整权利。
-
-## 官方QQ群
-群号 1139165090 
-

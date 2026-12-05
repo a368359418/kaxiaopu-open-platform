@@ -32,8 +32,8 @@
       "bytes": 1483
     },
     "README.md": {
-      "sha256": "6cf05d864df07c56a6266a1deb88c6c05fc2f20112b2124be8c659e51e9e9a6f",
-      "bytes": 10376
+      "sha256": "eaa01c8d3df267f6762f2ce3474de924b8556d2e4b70315c3e0ca2d60758eff9",
+      "bytes": 11823
     },
     "demo/h5-cashier/README.md": {
       "sha256": "01dde07c522c298a138849ce497ef24cd921dcd5ae0c1513ab65201c946836ea",
@@ -192,5 +192,5 @@
       "bytes": 721
     }
   },
-  "contentHash": "d7d35cf01b0c12e187481d6aa124f90098b9c093952f1c18a08e0b36ab55c49d"
+  "contentHash": "f9cfd8ecf49498dc1d534b4cbdb187f2aecbd3f1bfa59ae0a2e650d7cc4c98af"
 }
