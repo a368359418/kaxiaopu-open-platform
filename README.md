@@ -1,3 +1,5 @@
+<img width="1320" height="477" alt="image" src="https://github.com/user-attachments/assets/00010192-dc8f-4110-b761-f6f0ee52136d" />
+
 # 卡小铺开放平台 · 个人 / 企业支付宝与微信收款接口接入资料
 
 > 一句话：**你负责卖货和发货，我们负责收钱、把状态讲清楚、按设置把钱结给你。**
@@ -39,6 +41,8 @@ https://pay.ilinlink.com/api.php?s=pay/create
 
 通过 `s` 参数指定方法（`pay/create`、`pay/query`、`pay/refund` …）。
 **不是** RESTful 的 `/api/open/v1/payments` 之类路径——别按那套猜参数。
+
+<img width="1398" height="531" alt="image" src="https://github.com/user-attachments/assets/3eee3ebb-77ff-4e51-aff1-b0c367ee352a" />
 
 ## 平台做什么、你做什么
 
@@ -163,3 +167,7 @@ LICENSE-CODE       示例代码许可
 ## 免责
 
 接入和上线以平台在线合同、商户后台显示的实际配置、以及接口的真实行为为准。本文档所述费率、限额、到账时效与通道放行状态会调整，不写死具体数字；平台保留解释与调整权利。
+
+## 官方QQ群
+群号 1139165090 
+
